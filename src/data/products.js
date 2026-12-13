@@ -7,7 +7,7 @@ export const products = [
     discountPercent: 10,
     rating: 4.7,
     isAvailable: true,
-    image: 'images/product-9.jpg',
+    image: '/images/product-9.jpg',
     description: 'Кофемашина подходит и для приготовления классического кофе и для капучино и латте.'
   },
   {
@@ -18,7 +18,7 @@ export const products = [
     discountPercent: 0,
     rating: 4.5,
     isAvailable: true,
-    image: 'images/product-8.jpg',
+    image: '/images/product-8.jpg',
     description: 'Чайник с матовым покрытием вписывается в интерьер кухни.'
   },
   {
@@ -29,7 +29,7 @@ export const products = [
     discountPercent: 15,
     rating: 4.8,
     isAvailable: false,
-    image: 'images/product-7.jpg',
+    image: '/images/product-7.jpg',
     description: 'Робот-пылесос с зарядной станцией.'
   },
   {
@@ -40,7 +40,7 @@ export const products = [
     discountPercent: 5,
     rating: 4.4,
     isAvailable: true,
-    image: 'images/product-6.jpg',
+    image: '/images/product-6.jpg',
     description: 'Умная светодиодная лампа обеспечит идеальное освещение для каждого уголка вашего дома.'
   },
   {
@@ -51,7 +51,7 @@ export const products = [
     discountPercent: 10,
     rating: 4.6,
     isAvailable: true,
-    image: 'images/product-5.jpg',
+    image: '/images/product-5.jpg',
     description: 'Беспроводные наушники с поддержкой сертификата Hi-Res Audio охватывает расширенный частотный диапазон от 20 до 40000 Гц.'
   },
   {
@@ -62,7 +62,7 @@ export const products = [
     discountPercent: 0,
     rating: 4.3,
     isAvailable: false,
-    image: 'images/product-4.jpg',
+    image: '/images/product-4.jpg',
     description: 'Компактная Bluetooth-колонка мощностью 5 Вт в 6 цветах.'
   },
   {
@@ -73,7 +73,7 @@ export const products = [
     discountPercent: 0,
     rating: 4.7,
     isAvailable: true,
-    image: 'images/product-1.jpeg',
+    image: '/images/product-1.jpeg',
     description: 'Лёгкие городские кроссовки с дышащим верхом и мягкой амортизацией.'
   },
   {
@@ -84,7 +84,7 @@ export const products = [
     discountPercent: 0,
     rating: 3.8,
     isAvailable: true,
-    image: 'images/product-2.jpg',
+    image: '/images/product-2.jpg',
     description: 'Городской рюкзак из натуральной кожи с отделением для ноутбука.'
   },
   {
@@ -95,7 +95,7 @@ export const products = [
     discountPercent: 0,
     rating: 2.3,
     isAvailable: true,
-    image: 'images/product-3.jpg',
+    image: '/images/product-3.jpg',
     description: 'Минималистичное кольцо из серебра 925 пробы с фианитом.'
   }
 ];
