@@ -1,4 +1,4 @@
-import { TextField } from '@mui/material';
+import { MenuItem, TextField } from '@mui/material';
 
 function FormField({
   label,
@@ -8,9 +8,32 @@ function FormField({
   error,
   onChange,
   placeholder = '',
-  as = 'input'
+  as = 'input',
+  options = null
 }) {
   const fieldId = `order-${name}`;
+
+  if (as === 'select' && options) {
+    return (
+      <TextField
+        id={fieldId}
+        select
+        label={label}
+        name={name}
+        value={value}
+        onChange={onChange}
+        error={Boolean(error)}
+        helperText={error || ' '}
+        fullWidth
+      >
+        {options.map((option) => (
+          <MenuItem key={option.value} value={option.value}>
+            {option.label}
+          </MenuItem>
+        ))}
+      </TextField>
+    );
+  }
 
   return (
     <TextField

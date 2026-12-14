@@ -3,9 +3,8 @@ import CatalogControls from '../components/CatalogControls';
 import ProductList from '../components/ProductList';
 import { getPreparedProducts } from '../utils/productUtils';
 import { getProducts } from '../api/productsApi';
+import { useCart } from '../context/CartContext';
 import { Alert, Box, Button, CircularProgress, Typography } from '@mui/material';
-
-const ADDED_COUNT_STORAGE_KEY = 'kr5-react-shop-added-count';
 
 function CatalogPage() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -15,20 +14,7 @@ function CatalogPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
-
-  const [addedCount, setAddedCount] = useState(() => {
-    const savedCount = localStorage.getItem(ADDED_COUNT_STORAGE_KEY);
-
-    if (!savedCount) {
-      return 0;
-    }
-
-    return Number(savedCount) || 0;
-  });
-
-  useEffect(() => {
-    localStorage.setItem(ADDED_COUNT_STORAGE_KEY, String(addedCount));
-  }, [addedCount]);
+  const { addItem, totalQuantity } = useCart();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -70,8 +56,7 @@ function CatalogPage() {
   );
 
   function handleAddToCart(product) {
-    console.log(`Товар добавлен: ${product.title}`);
-    setAddedCount((prevCount) => prevCount + 1);
+    addItem(product);
   }
 
   function handleRetry() {
@@ -113,9 +98,7 @@ function CatalogPage() {
           <p>
             Найдено товаров: <strong>{visibleProducts.length}</strong>
           </p>
-          <p>
-            Добавлено товаров: <strong>{addedCount}</strong>
-          </p>
+          <p>В корзине: <strong>{totalQuantity}</strong></p>
         </div>
 
         <CatalogControls
