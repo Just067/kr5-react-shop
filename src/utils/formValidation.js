@@ -22,6 +22,14 @@ export function validateOrderForm(formData) {
     errors.phone = 'Введите корректный номер телефона.';
   }
 
+  if (!formData.topic) {
+    errors.topic = 'Выберите тему заявки.';
+  }
+
+  if (!formData.consent) {
+    errors.consent = 'Необходимо согласие на обработку персональных данных.';
+  }
+
   if (comment.length > 0 && comment.length < 10) {
     errors.comment = 'Комментарий должен содержать не менее 10 символов или быть пустым.';
   }

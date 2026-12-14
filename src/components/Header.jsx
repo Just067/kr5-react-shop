@@ -8,8 +8,10 @@ import {
   Typography
 } from '@mui/material';
 import { NavLink } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
 
 function Header() {
+  const { totalQuantity } = useCart();
   const getButtonVariant = ({ isActive }) => (isActive ? 'contained' : 'text');
 
   return (
@@ -58,7 +60,7 @@ function Header() {
           color="inherit"
           variant={getButtonVariant}
           startIcon={
-            <Badge badgeContent={0} color="secondary">
+            <Badge badgeContent={totalQuantity} color="secondary">
               <ShoppingCartIcon />
             </Badge>
           }

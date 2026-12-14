@@ -7,21 +7,33 @@ import {
   CardMedia,
   Chip,
   Stack,
-  Typography
+  Typography,
+  Snackbar
 } from '@mui/material';
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
 
 function ProductCard({ product, onAddToCart }) {
   const formattedPrice = `${product.price.toLocaleString('ru-RU')} руб.`;
+  const [open, setOpen] = useState(false);
+
+  function handleAdd() {
+    onAddToCart(product);
+    setOpen(true);
+  }
 
   return (
     <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
       {product.image && (
         <CardMedia
           component="img"
-          height="180"
           image={product.image}
           alt={product.title}
+          sx={{
+            height: 180,
+            objectFit: 'contain',
+            p: 1
+          }}
         />
       )}
 
@@ -38,7 +50,7 @@ function ProductCard({ product, onAddToCart }) {
           {formattedPrice}
         </Typography>
 
-        <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
           <Chip label={product.category} size="small" variant="outlined" />
 
           <Chip
@@ -71,10 +83,17 @@ function ProductCard({ product, onAddToCart }) {
             size="small"
             variant="contained"
             disabled={!product.isAvailable}
-            onClick={() => onAddToCart(product)}
+            onClick={handleAdd}
           >
             {product.isAvailable ? 'Добавить' : 'Недоступно'}
           </Button>
+
+          <Snackbar
+            open={open}
+            autoHideDuration={1500}
+            onClose={() => setOpen(false)}
+            message={`«${product.title}» добавлен в корзину`}
+          />
         </Box>
       </CardActions>
     </Card>

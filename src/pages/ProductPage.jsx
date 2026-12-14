@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getProductById } from '../api/productsApi';
+import { useCart } from '../context/CartContext';
 import {
   Alert,
   Box,
@@ -17,6 +18,7 @@ import {
 
 function ProductPage() {
   const { productId } = useParams();
+  const { addItem } = useCart();
 
   const [product, setProduct] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -143,8 +145,20 @@ function ProductPage() {
               {product.price.toLocaleString('ru-RU')} руб.
             </Typography>
 
-            <Button component={Link} to="/order" variant="contained">
+            <Button
+              component={Link}
+              to={`/order?productId=${product.id}&productTitle=${encodeURIComponent(product.title)}`}
+              variant="contained"
+            >
               Оставить заявку
+            </Button>
+
+            <Button
+              variant="outlined"
+              disabled={!product.isAvailable}
+              onClick={() => addItem(product)}
+            >
+              {product.isAvailable ? 'В корзину' : 'Нет в наличии'}
             </Button>
           </CardContent>
         </Card>
